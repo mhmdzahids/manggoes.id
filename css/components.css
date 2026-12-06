@@ -997,6 +997,7 @@
 .mg .mg-card--green .mg-why-card__title,
 .mg .mg-card--green .mg-guarantee-card__title,
 .mg .mg-card--green .mg-step-card__title,
+.mg .mg-card--green .mg-review-card__text,
 .mg .mg-card--green .mg-review-card__name {
   color: var(--mg-surface-raised);
 }
@@ -1004,7 +1005,6 @@
 .mg .mg-card--green .mg-why-card__desc,
 .mg .mg-card--green .mg-guarantee-card__desc,
 .mg .mg-card--green .mg-step-card__desc,
-.mg .mg-card--green .mg-review-card__text,
 .mg .mg-card--green .mg-review-card__meta {
   color: rgba(251, 249, 243, 0.82);
 }
@@ -1032,6 +1032,11 @@
 .mg .mg-card--green .mg-why-card__icon svg,
 .mg .mg-card--green .mg-guarantee-card__icon svg {
   color: var(--mg-ink);
+}
+
+.mg .mg-card--green .mg-guarantee-card__icon,
+.mg .mg-card--green .mg-step-card__number {
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14);
 }
 
 .mg .mg-card--mango {
@@ -1075,6 +1080,11 @@
 .mg .mg-card--mango .mg-why-card__icon svg,
 .mg .mg-card--mango .mg-guarantee-card__icon svg {
   color: var(--mg-surface-raised);
+}
+
+.mg .mg-card--mango .mg-guarantee-card__icon,
+.mg .mg-card--mango .mg-step-card__number {
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.45);
 }
 
 /* 5. Dash Pagination (.mg-pager) */
