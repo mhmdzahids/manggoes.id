@@ -125,9 +125,9 @@
 
     // 3. Hero Side-Card Slider & Dash Pagination
     var heroSlides = [
-      { name: 'Gedong Gincu', img: 'assets/images/variety-gedong-gincu.webp' },
-      { name: 'Golek Madu', img: 'assets/images/variety-golek-madu.webp' },
-      { name: 'Harum Manis', img: 'assets/images/variety-harum-manis.webp' }
+      { name: 'Gedong Gincu', img: 'assets/images/hero-slide-gedong.webp' },
+      { name: 'Golek Madu', img: 'assets/images/hero-slide-golek.webp' },
+      { name: 'Harum Manis', img: 'assets/images/hero-slide-harum.webp' }
     ];
     var currentSlideIdx = 0;
     var heroSlideImg = document.getElementById('mg-hero-slide-img');
