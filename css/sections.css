@@ -1805,7 +1805,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 4px;
   pointer-events: auto;
 }
 
@@ -1837,7 +1837,7 @@
   letter-spacing: var(--mg-ls-eyebrow);
   text-transform: uppercase;
   color: var(--mg-muted);
-  margin-top: 14px;
+  margin-top: 0;
 }
 
 .mg-guarantee-grid {
