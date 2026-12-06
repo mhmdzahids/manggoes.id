@@ -1364,17 +1364,17 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: var(--mg-chip);
+  background-color: var(--mg-green-700);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--mg-green-700);
+  color: var(--mg-surface-raised);
 }
 
 .mg-icon-chip svg {
   stroke-width: 1.75;
-  color: var(--mg-green-700);
+  color: var(--mg-surface-raised);
 }
 
 /* 4. Glass Cards (.mg-card) */
@@ -2693,6 +2693,16 @@
   margin-left: 0;
 }
 
+.mg-strip__avatar:nth-child(odd) {
+  background: var(--mg-green-700);
+  color: var(--mg-surface-raised);
+}
+
+.mg-strip__avatar:nth-child(even) {
+  background: var(--mg-mango);
+  color: var(--mg-ink);
+}
+
 .mg-strip__text {
   font-family: var(--mg-font-body);
   font-size: var(--mg-fs-small);
@@ -2812,8 +2822,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--mg-chip);
-  color: var(--mg-green-700);
+  background: var(--mg-green-700);
+  color: var(--mg-surface-raised);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3081,11 +3091,23 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--mg-chip);
-  color: var(--mg-green-700);
+  background: var(--mg-green-700);
+  color: var(--mg-surface-raised);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.mg-restock-banner > div > svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--mg-green-700);
+  color: var(--mg-surface-raised);
+  stroke: var(--mg-surface-raised);
   flex-shrink: 0;
 }
 
@@ -3355,8 +3377,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--mg-chip);
-  color: var(--mg-green-700);
+  background: var(--mg-green-700);
+  color: var(--mg-surface-raised);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3575,8 +3597,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--mg-chip);
-  color: var(--mg-green-700);
+  background: var(--mg-green-700);
+  color: var(--mg-surface-raised);
   font-family: var(--mg-font-display);
   font-size: 1rem;
   font-weight: 800;
@@ -3693,8 +3715,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--mg-green-400);
-  color: #FFFFFF;
+  background: var(--mg-green-700);
+  color: var(--mg-surface-raised);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3706,7 +3728,8 @@
 .mg-accordion__trigger[aria-expanded="true"] .mg-accordion__icon,
 .mg-accordion__item.is-open .mg-accordion__icon {
   transform: rotate(45deg);
-  background: var(--mg-green-700);
+  background: var(--mg-green-800);
+  color: var(--mg-surface-raised);
 }
 
 .mg-accordion__content {

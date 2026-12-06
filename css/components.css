@@ -935,17 +935,17 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: var(--mg-chip);
+  background-color: var(--mg-green-700);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--mg-green-700);
+  color: var(--mg-surface-raised);
 }
 
 .mg-icon-chip svg {
   stroke-width: 1.75;
-  color: var(--mg-green-700);
+  color: var(--mg-surface-raised);
 }
 
 /* 4. Glass Cards (.mg-card) */
