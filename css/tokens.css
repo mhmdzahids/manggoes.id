@@ -25,7 +25,9 @@
   --mg-green-700: #2E5B34;        /* PRIMARY: buttons, icons, active nav */
   --mg-green-400: #7F9C74;        /* sage: round arrow buttons */
   --mg-leaf: #4F8A3C;
-  --mg-mango: #F5A623;            /* accent only, ~5% of any viewport, never a button */
+  --mg-mango: #F5A623;            /* brand mango accent, never a button */
+  --mg-mango-soft: color-mix(in srgb, var(--mg-mango) 22%, var(--mg-surface-raised));
+  --mg-mango-strong: var(--mg-mango);
 
   /* Typography */
   --mg-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
