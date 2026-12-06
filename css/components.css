@@ -625,9 +625,8 @@
 .mg-chip--label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   height: 28px;
-  padding: 0 12px 0 10px;
+  padding: 0 12px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -644,28 +643,17 @@
   white-space: nowrap;
 }
 
-.mg-chip--label::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--mg-mango);
-  flex-shrink: 0;
-}
-
 @media (max-width: 767px) {
   .mg-chip--label {
     height: 26px;
     font-size: 10px;
-    padding: 0 10px 0 8px;
+    padding: 0 10px;
   }
 }
 
 .mg-chip--status {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   height: 28px;
   padding: 0 12px;
   background: rgba(31, 61, 36, 0.82);
@@ -691,61 +679,10 @@
   }
 }
 
-/* Pulsing Green Indicator Dot for READY */
-.mg-chip--status-ready {
-  position: relative;
-  padding-left: 24px;
-}
-
-.mg-chip--status-ready::before {
-  content: "";
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #9BD68A;
-  z-index: 1;
-}
-
-.mg-chip--status-ready::after {
-  content: "";
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background-color: #9BD68A;
-  pointer-events: none;
-  animation: mg-chip-pulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-  transform-origin: center center;
-}
-
-@keyframes mg-chip-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mg-chip--status-ready::after {
-    animation: none;
-    display: none;
-  }
-}
-
-/* B2B chip on Partai Besar card (no dot) */
+/* READY & B2B status chips (clean pill, no bullet dot) */
+.mg-chip--status-ready,
 .mg-chip--status-b2b {
-  padding: 0 12px;
+  position: relative;
 }
 
 /* --------------------------------------------------------------------------
