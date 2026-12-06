@@ -25,9 +25,9 @@
   --mg-green-700: #2E5B34;        /* PRIMARY: buttons, icons, active nav */
   --mg-green-400: #7F9C74;        /* sage: round arrow buttons */
   --mg-leaf: #4F6F2B;
-  --mg-mango: #FFAF46;            /* official Brand Guideline Mango Gold, never a button */
-  --mg-mango-card: #FFC266;       /* rich golden mango card surface (>11:1 with ink) */
-  --mg-mango-soft: #FFECC8;       /* warm golden mango tint for functional highlight rows */
+  --mg-mango: #FFAF46;            /* official Brand Guideline Mango Gold, icon chips & stars only */
+  --mg-mango-card: #FFFFFF;       /* crisp pure white card surface */
+  --mg-mango-soft: #FFFFFF;       /* crisp pure white highlight surface */
   --mg-mango-strong: var(--mg-mango);
 
   /* Typography */

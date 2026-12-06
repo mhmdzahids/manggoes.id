@@ -32,9 +32,9 @@
   --mg-green-700: #2E5B34;        /* PRIMARY: buttons, icons, active nav */
   --mg-green-400: #7F9C74;        /* sage: round arrow buttons */
   --mg-leaf: #4F6F2B;
-  --mg-mango: #FFAF46;            /* official Brand Guideline Mango Gold, never a button */
-  --mg-mango-card: #FFC266;       /* rich golden mango card surface (>11:1 with ink) */
-  --mg-mango-soft: #FFECC8;       /* warm golden mango tint for functional highlight rows */
+  --mg-mango: #FFAF46;            /* official Brand Guideline Mango Gold, icon chips & stars only */
+  --mg-mango-card: #FFFFFF;       /* crisp pure white card surface */
+  --mg-mango-soft: #FFFFFF;       /* crisp pure white highlight surface */
   --mg-mango-strong: var(--mg-mango);
 
   /* Typography */
@@ -3166,11 +3166,12 @@
 }
 
 .mg-price-row--discount {
-  background: var(--mg-mango-soft);
-  border-top: none;
+  background: #FFFFFF;
+  border: 1px solid rgba(46, 91, 52, 0.16);
   border-radius: 10px;
   padding: 8px 10px;
   margin: 2px -4px -4px;
+  box-shadow: 0 2px 6px rgba(20, 36, 22, 0.04);
   font-weight: 700;
   color: var(--mg-green-800);
 }
@@ -3235,10 +3236,12 @@
 
 .mg-pricing-grid > .mg-price-card:last-child .mg-price-row--discount {
   background: transparent;
+  border: none;
   border-top: 1px dashed rgba(255, 255, 255, 0.15);
   border-radius: 0;
   padding: 8px 0 0;
   margin: 0;
+  box-shadow: none;
   color: var(--mg-mango);
 }
 
@@ -3258,11 +3261,12 @@
 .mg-restock-banner {
   margin-top: 36px;
   padding: 18px 24px;
-  background: var(--mg-mango-soft);
+  background: #FFFFFF;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border: 1.5px dashed rgba(224, 150, 24, 0.55);
+  border: 1.5px dashed var(--mg-line);
   border-radius: var(--mg-r-card);
+  box-shadow: var(--mg-sh-card);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3394,10 +3398,10 @@
   position: absolute;
   bottom: -20px;
   left: -20px;
-  background: var(--mg-mango-card);
+  background: #FFFFFF;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border: 1px solid transparent;
+  border: 1px solid var(--mg-glass-border);
   border-radius: var(--mg-r-card);
   padding: 12px 16px;
   box-shadow: var(--mg-sh-card);
@@ -3883,11 +3887,11 @@
 }
 
 .mg-accordion__item.is-open {
-  background: var(--mg-mango-soft);
+  background: #FFFFFF;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-color: rgba(255, 175, 70, 0.45);
-  box-shadow: var(--mg-sh-card);
+  border-color: rgba(46, 91, 52, 0.24);
+  box-shadow: 0 20px 48px -18px rgba(20, 36, 22, 0.14), 0 2px 8px rgba(20, 36, 22, 0.05);
 }
 
 .mg-accordion__trigger {
