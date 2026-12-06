@@ -8,6 +8,7 @@
  *   https://manggoes.id/wp-content/uploads/mg/
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,16 +106,31 @@ console.log(`✓ Generated ${path.relative(rootDir, outCssPath)} (${Math.round(c
 // 3. Copy JavaScript
 const srcJsPath = path.join(rootDir, 'js', 'main.js');
 const outJsPath = path.join(wpDir, 'manggoes.js');
+let jsContent = '';
 if (fs.existsSync(srcJsPath)) {
+  jsContent = fs.readFileSync(srcJsPath, 'utf8');
   fs.copyFileSync(srcJsPath, outJsPath);
   console.log(`✓ Generated ${path.relative(rootDir, outJsPath)}`);
 } else {
   console.error(`Error: JS file not found: ${srcJsPath}`);
 }
 
-// 4. Extract Section Fragments from index.html
+// 3b. Stamp deterministic cache-busting ?v=<hash> onto CSS & JS links in index.html
+const cssVer = crypto.createHash('sha256').update(concatenatedCss).digest('hex').slice(0, 8);
+const jsVer = crypto.createHash('sha256').update(jsContent).digest('hex').slice(0, 8);
 const indexHtmlPath = path.join(rootDir, 'index.html');
-const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+let indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+const stampedIndexHtml = indexHtml
+  .replace(/href="css\/(tokens|base|components|sections)\.css(?:\?v=[^"]+)?"/g, `href="css/$1.css?v=${cssVer}"`)
+  .replace(/src="js\/main\.js(?:\?v=[^"]+)?"/g, `src="js/main.js?v=${jsVer}"`);
+
+if (stampedIndexHtml !== indexHtml) {
+  fs.writeFileSync(indexHtmlPath, stampedIndexHtml, 'utf8');
+  indexHtml = stampedIndexHtml;
+  console.log(`✓ Stamped cache-bust query in index.html (css?v=${cssVer}, js?v=${jsVer})`);
+}
+
+// 4. Extract Section Fragments from index.html
 
 function rewriteAssetUrls(html) {
   return html.replace(/(?:src|href)=['"](?:\.\.\/)?assets\/(?:images|logo|hero)\/([^'"]+)['"]/g, (match, filename) => {

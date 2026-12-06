@@ -806,13 +806,32 @@
   .mg-branch--a {
     display: none !important;
   }
+  .mg-prop--mango-half,
+  .mg-prop--leaf-5,
+  .mg-prop--cube-1,
+  .mg-prop--cube-2 {
+    display: none;
+  }
+  .mg-prop--leaf-2 {
+    left: 8%;
+    top: 40%;
+    width: 72px;
+    opacity: 0.55;
+  }
+  .mg-prop--leaf-3 {
+    left: 16%;
+    top: 52%;
+    width: 60px;
+  }
   .mg-branch--b {
-    width: 105px;
-    margin-left: -52px;
-    margin-top: -57px;
+    left: 86%;
+    top: 50%;
+    width: 90px;
+    margin-left: -45px;
+    margin-top: -49px;
   }
   .mg-branch--b .mg-branch__img {
-    width: 105px;
+    width: 90px;
   }
 }
 
