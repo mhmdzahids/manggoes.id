@@ -8,25 +8,26 @@
   /* ==========================================================================
      PRIMARY DESIGN TOKENS (FreshSeal Specification)
      ========================================================================== */
-  --mg-canvas: #ECE8DF;
-  --mg-surface: #F4F1E8;
-  --mg-surface-raised: #FBF9F3;
-  --mg-hero-bg: radial-gradient(55% 60% at 55% 50%, #FBF9F3 0%, #F4F1E8 55%, #EDE9DD 100%);
-  --mg-glass: rgba(255, 255, 255, 0.72);
-  --mg-glass-border: rgba(255, 255, 255, 0.85);
-  --mg-chip: #EEEBE1;
-  --mg-line: #D9D5C9;
-  --mg-dash-off: #D3D0C6;
+  --mg-canvas: #F3F5F3;
+  --mg-surface: #F9FAF9;
+  --mg-surface-raised: #FFFFFF;
+  --mg-hero-bg: radial-gradient(60% 65% at 54% 50%, #FFFFFF 0%, #FFFFFF 62%, #F6F8F6 100%);
+  --mg-glass: #FFFFFF;
+  --mg-glass-border: rgba(20, 34, 22, 0.07);
+  --mg-chip: #EEF2EE;
+  --mg-line: #DFE5DF;
+  --mg-dash-off: #CBD4CB;
   --mg-ink: #141A14;
-  --mg-text: #2A2F29;
-  --mg-muted: #5E6057;            /* >=4.5:1 on surface */
+  --mg-text: #252E26;
+  --mg-muted: #525B53;            /* >=4.5:1 on white surface */
   --mg-green-900: #1F3D24;        /* footer, dark blocks */
   --mg-green-800: #264C2B;        /* button hover */
   --mg-green-700: #2E5B34;        /* PRIMARY: buttons, icons, active nav */
   --mg-green-400: #7F9C74;        /* sage: round arrow buttons */
-  --mg-leaf: #4F8A3C;
-  --mg-mango: #F5A623;            /* brand mango accent, never a button */
-  --mg-mango-soft: color-mix(in srgb, var(--mg-mango) 22%, var(--mg-surface-raised));
+  --mg-leaf: #4F6F2B;
+  --mg-mango: #FFAF46;            /* official Brand Guideline Mango Gold, never a button */
+  --mg-mango-card: #FFC266;       /* rich golden mango card surface (>11:1 with ink) */
+  --mg-mango-soft: #FFECC8;       /* warm golden mango tint for functional highlight rows */
   --mg-mango-strong: var(--mg-mango);
 
   /* Typography */
@@ -56,8 +57,8 @@
   --mg-frame-pad: clamp(20px, 3.4vw, 48px);
 
   /* Shadows */
-  --mg-sh-frame: 0 30px 80px -30px rgba(40, 50, 30, 0.25);
-  --mg-sh-card: 0 20px 50px -20px rgba(40, 50, 30, 0.18);
+  --mg-sh-frame: 0 24px 64px -28px rgba(20, 36, 22, 0.12), 0 2px 10px rgba(20, 36, 22, 0.04);
+  --mg-sh-card: 0 16px 40px -18px rgba(20, 36, 22, 0.11), 0 2px 8px rgba(20, 36, 22, 0.04);
   --mg-sh-product: 0 40px 60px -30px rgba(120, 90, 20, 0.35);
 
   /* Motion & Dynamics */
@@ -79,7 +80,6 @@
   --mg-color-coral:         var(--mg-mango);
 
   --mg-green-950: #151F0B;
-  --mg-green-800: var(--mg-green-800);
   --mg-green-600: #3B7243;
   --mg-green-500: var(--mg-leaf);
   --mg-green-200: #D0DEC9;
@@ -102,7 +102,7 @@
   --mg-crimson-100: var(--mg-surface);
   --mg-crimson-50:  var(--mg-surface-raised);
 
-  --mg-cream-100: #EFE8D3;
+  --mg-cream-100: #EEF2EE;
   --mg-cream-50:  var(--mg-surface);
   --mg-cream-0:   var(--mg-surface-raised);
 

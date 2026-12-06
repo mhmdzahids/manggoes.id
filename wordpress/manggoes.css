@@ -15,25 +15,26 @@
   /* ==========================================================================
      PRIMARY DESIGN TOKENS (FreshSeal Specification)
      ========================================================================== */
-  --mg-canvas: #ECE8DF;
-  --mg-surface: #F4F1E8;
-  --mg-surface-raised: #FBF9F3;
-  --mg-hero-bg: radial-gradient(55% 60% at 55% 50%, #FBF9F3 0%, #F4F1E8 55%, #EDE9DD 100%);
-  --mg-glass: rgba(255, 255, 255, 0.72);
-  --mg-glass-border: rgba(255, 255, 255, 0.85);
-  --mg-chip: #EEEBE1;
-  --mg-line: #D9D5C9;
-  --mg-dash-off: #D3D0C6;
+  --mg-canvas: #F3F5F3;
+  --mg-surface: #F9FAF9;
+  --mg-surface-raised: #FFFFFF;
+  --mg-hero-bg: radial-gradient(60% 65% at 54% 50%, #FFFFFF 0%, #FFFFFF 62%, #F6F8F6 100%);
+  --mg-glass: #FFFFFF;
+  --mg-glass-border: rgba(20, 34, 22, 0.07);
+  --mg-chip: #EEF2EE;
+  --mg-line: #DFE5DF;
+  --mg-dash-off: #CBD4CB;
   --mg-ink: #141A14;
-  --mg-text: #2A2F29;
-  --mg-muted: #5E6057;            /* >=4.5:1 on surface */
+  --mg-text: #252E26;
+  --mg-muted: #525B53;            /* >=4.5:1 on white surface */
   --mg-green-900: #1F3D24;        /* footer, dark blocks */
   --mg-green-800: #264C2B;        /* button hover */
   --mg-green-700: #2E5B34;        /* PRIMARY: buttons, icons, active nav */
   --mg-green-400: #7F9C74;        /* sage: round arrow buttons */
-  --mg-leaf: #4F8A3C;
-  --mg-mango: #F5A623;            /* brand mango accent, never a button */
-  --mg-mango-soft: color-mix(in srgb, var(--mg-mango) 22%, var(--mg-surface-raised));
+  --mg-leaf: #4F6F2B;
+  --mg-mango: #FFAF46;            /* official Brand Guideline Mango Gold, never a button */
+  --mg-mango-card: #FFC266;       /* rich golden mango card surface (>11:1 with ink) */
+  --mg-mango-soft: #FFECC8;       /* warm golden mango tint for functional highlight rows */
   --mg-mango-strong: var(--mg-mango);
 
   /* Typography */
@@ -63,8 +64,8 @@
   --mg-frame-pad: clamp(20px, 3.4vw, 48px);
 
   /* Shadows */
-  --mg-sh-frame: 0 30px 80px -30px rgba(40, 50, 30, 0.25);
-  --mg-sh-card: 0 20px 50px -20px rgba(40, 50, 30, 0.18);
+  --mg-sh-frame: 0 24px 64px -28px rgba(20, 36, 22, 0.12), 0 2px 10px rgba(20, 36, 22, 0.04);
+  --mg-sh-card: 0 16px 40px -18px rgba(20, 36, 22, 0.11), 0 2px 8px rgba(20, 36, 22, 0.04);
   --mg-sh-product: 0 40px 60px -30px rgba(120, 90, 20, 0.35);
 
   /* Motion & Dynamics */
@@ -86,7 +87,6 @@
   --mg-color-coral:         var(--mg-mango);
 
   --mg-green-950: #151F0B;
-  --mg-green-800: var(--mg-green-800);
   --mg-green-600: #3B7243;
   --mg-green-500: var(--mg-leaf);
   --mg-green-200: #D0DEC9;
@@ -109,7 +109,7 @@
   --mg-crimson-100: var(--mg-surface);
   --mg-crimson-50:  var(--mg-surface-raised);
 
-  --mg-cream-100: #EFE8D3;
+  --mg-cream-100: #EEF2EE;
   --mg-cream-50:  var(--mg-surface);
   --mg-cream-0:   var(--mg-surface-raised);
 
@@ -628,7 +628,7 @@
 }
 .mg-btn--cream:active,
 .mg-closing-banner .mg-btn:active {
-  --_bg: var(--mg-cream-100, #F4EEDB);
+  --_bg: var(--mg-cream-100, #EEF2EE);
   --_fg: var(--mg-green-900);
   --_bd: transparent;
   transform: scale(0.98);
@@ -1437,7 +1437,7 @@
 .mg .mg-card--green .mg-guarantee-card__desc,
 .mg .mg-card--green .mg-step-card__desc,
 .mg .mg-card--green .mg-review-card__meta {
-  color: rgba(251, 249, 243, 0.82);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .mg .mg-card--green .mg-why-card__num {
@@ -1471,7 +1471,7 @@
 }
 
 .mg .mg-card--mango {
-  background: var(--mg-mango-soft);
+  background: var(--mg-mango-card);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border-color: transparent;
@@ -1490,7 +1490,7 @@
 .mg .mg-card--mango .mg-step-card__desc,
 .mg .mg-card--mango .mg-review-card__text,
 .mg .mg-card--mango .mg-review-card__meta {
-  color: var(--mg-text);
+  color: #222A22;
 }
 
 .mg .mg-card--mango .mg-why-card__num {
@@ -1568,10 +1568,10 @@
   z-index: 1000;
   width: calc(100% - 32px);
   max-width: 960px;
-  background: rgba(251, 249, 243, 0.97);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(20px) saturate(1.2);
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  border: 1px solid var(--mg-glass-border);
+  border: 1px solid rgba(20, 34, 22, 0.08);
   border-radius: var(--mg-r-pill);
   box-shadow: var(--mg-sh-card);
   padding: 8px 18px 8px 24px;
@@ -1653,6 +1653,24 @@
 @media (min-width: 768px) {
   .mg-sticky-bar__hamburger {
     display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .mg-sticky-bar {
+    width: calc(100% - 24px);
+    padding: 6px 12px 6px 16px;
+  }
+  .mg-sticky-bar__logo {
+    height: 26px;
+  }
+  .mg-sticky-bar__cta {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.8125rem;
+  }
+  .mg-sticky-bar__actions {
+    gap: 6px;
   }
 }
 
@@ -1821,6 +1839,8 @@
   display: none;
 }
 
+.mg .mg-nav a.mg-nav__cta,
+.mg a.mg-btn-pill.mg-nav__cta,
 .mg-nav__cta {
   display: none;
   height: 44px;
@@ -1829,6 +1849,8 @@
 }
 
 @media (min-width: 768px) {
+  .mg .mg-nav a.mg-nav__cta,
+  .mg a.mg-btn-pill.mg-nav__cta,
   .mg-nav__cta {
     display: inline-flex;
   }
@@ -1938,6 +1960,13 @@
   width: 100%;
 }
 
+@media (max-width: 1099px) and (min-width: 768px) {
+  .mg-hero {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
 @media (max-width: 767px) {
   .mg-hero {
     flex-direction: column;
@@ -1956,9 +1985,11 @@
   align-items: flex-start;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1099px) and (min-width: 768px) {
   .mg-hero__copy {
-    max-width: 48%;
+    flex: 0 0 52%;
+    max-width: 52%;
+    padding-block: 36px 56px;
   }
 }
 
@@ -2035,9 +2066,9 @@
 
 @media (max-width: 1099px) and (min-width: 768px) {
   .mg-stage {
-    left: 62%;
-    top: 50%;
-    width: 46%;
+    left: 73%;
+    top: 34%;
+    width: 38%;
   }
 }
 
@@ -2276,6 +2307,10 @@
   width: 232px;
   padding: 14px;
   z-index: 4;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(20, 34, 22, 0.08);
 }
 
 @media (max-width: 1099px) and (min-width: 768px) {
@@ -2283,12 +2318,14 @@
     position: relative;
     right: auto;
     top: auto;
+    flex: 0 0 100%;
     width: 100%;
     margin-top: 24px;
     display: flex;
     align-items: center;
     gap: 20px;
     padding: 16px;
+    z-index: 5;
   }
 }
 
@@ -2402,6 +2439,8 @@
     position: relative;
     right: auto;
     top: auto;
+    flex: 0 0 100%;
+    justify-content: center;
     margin-top: 16px;
     align-self: center;
   }
@@ -2676,6 +2715,7 @@
    SHARED SECTION FRAMES & TYPOGRAPHY
    ========================================================================== */
 .mg-frame--section {
+  width: auto;
   margin-inline: var(--mg-frame-gap);
   margin-block: 16px;
   border-radius: var(--mg-r-frame);
@@ -2688,11 +2728,13 @@
 }
 
 .mg-frame--even {
-  background: radial-gradient(50% 55% at 20% 30%, var(--mg-surface-raised) 0%, var(--mg-surface) 60%, #EDE9DD 100%);
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 34, 22, 0.04);
 }
 
 .mg-frame--odd {
-  background: radial-gradient(50% 55% at 80% 30%, var(--mg-surface-raised) 0%, var(--mg-surface) 60%, #EDE9DD 100%);
+  background: #F8FAF8;
+  border: 1px solid rgba(20, 34, 22, 0.04);
 }
 
 .mg-frame--dark {
@@ -3051,7 +3093,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--mg-r-thumb);
-  background: radial-gradient(circle at center, #FFFFFF 0%, #F5F1E6 100%);
+  background: #ECEFED;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3103,8 +3145,8 @@
 /* Tiered Pricing Table */
 .mg-price-table {
   width: 100%;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: #F5F7F5;
+  border: 1px solid rgba(20, 34, 22, 0.06);
   border-radius: var(--mg-r-thumb);
   padding: 12px 14px;
   margin-top: auto;
@@ -3219,7 +3261,7 @@
   background: var(--mg-mango-soft);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border: 1.5px dashed var(--mg-line);
+  border: 1.5px dashed rgba(224, 150, 24, 0.55);
   border-radius: var(--mg-r-card);
   display: flex;
   align-items: center;
@@ -3352,7 +3394,7 @@
   position: absolute;
   bottom: -20px;
   left: -20px;
-  background: var(--mg-mango-soft);
+  background: var(--mg-mango-card);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border: 1px solid transparent;
@@ -3532,7 +3574,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
-  box-shadow: 0 0 0 6px rgba(244, 241, 232, 0.95);
+  box-shadow: 0 0 0 6px #FFFFFF;
   transition: transform var(--mg-dur-1) var(--mg-ease-out);
 }
 
@@ -3755,7 +3797,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
-  box-shadow: 0 0 0 6px rgba(244, 241, 232, 0.95);
+  box-shadow: 0 0 0 6px #FFFFFF;
   transition: transform var(--mg-dur-1) var(--mg-ease-out);
 }
 
@@ -3844,7 +3886,7 @@
   background: var(--mg-mango-soft);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-color: transparent;
+  border-color: rgba(255, 175, 70, 0.45);
   box-shadow: var(--mg-sh-card);
 }
 
@@ -3918,6 +3960,7 @@
    Solid dark frame (var(--mg-green-900)), closing banner + 4-column footer
    ========================================================================== */
 #kontak.mg-frame--dark {
+  width: auto;
   background: var(--mg-green-900);
   color: var(--mg-surface-raised);
   padding-block: 0;
@@ -4106,7 +4149,22 @@
    Mobile Ergonomics (< 640px)
    ========================================================================== */
 @media (max-width: 639px) {
+  .mg-nav {
+    height: 56px;
+    padding-top: 16px;
+    padding-inline: 16px;
+  }
+
+  .mg-nav__logo {
+    height: 34px;
+  }
+
+  .mg-nav__actions {
+    gap: 8px;
+  }
+
   .mg-frame--section {
+    width: auto;
     margin-inline: 12px;
     margin-block: 10px;
     border-radius: 20px;
@@ -4148,13 +4206,13 @@
   }
 
   .mg-story__seal-pos {
-    top: -12px;
-    right: -12px;
+    top: -10px;
+    right: 4px;
   }
 
   .mg-seal-badge--cerita {
-    width: 128px;
-    height: 128px;
+    width: 112px;
+    height: 112px;
   }
 
   .mg-guarantee-card {
