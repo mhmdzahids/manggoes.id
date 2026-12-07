@@ -66,7 +66,7 @@
   --mg-dur-1: 200ms;
   --mg-dur-2: 400ms;
   --mg-dur-3: 700ms;
-  --mg-hero-tilt: 18deg;          /* reference is about 20deg, tune +-3 per asset */
+  --mg-hero-tilt: 0deg;           /* upright studio orientation for real catalog mango clusters */
 
   /* ==========================================================================
      COMPATIBILITY MAPPINGS (Preserves styling of existing sections 03-11)

@@ -123,37 +123,95 @@
       });
     });
 
-    // 3. Hero Side-Card Slider & Dash Pagination
-    var heroSlides = [
-      { name: 'Gedong Gincu', img: 'assets/images/hero-slide-gedong.webp' },
-      { name: 'Golek Madu', img: 'assets/images/hero-slide-golek.webp' },
-      { name: 'Harum Manis', img: 'assets/images/hero-slide-harum.webp' }
-    ];
-    var currentSlideIdx = 0;
+    // 3. Hero Catalog Carousel (Synced Center Cut-Out Stage + Side-Card + 5 Dash Pagination)
     var heroSlideImg = document.getElementById('mg-hero-slide-img');
+    var heroStageImg = document.getElementById('mg-hero-stage-img');
     var heroSlideTitle = document.getElementById('mg-hero-slide-title');
     var heroNextBtn = document.getElementById('mg-hero-slide-next');
     var heroDashes = queryAll('.mg-pager__dash');
     var heroSliderWrap = query('.mg-hero__side-card');
+    var heroStageWrap = query('.mg-stage');
+
+    var slideDir = 'assets/images/';
+    if (heroSlideImg) {
+      var initSlideSrc = heroSlideImg.getAttribute('src') || '';
+      var lastSlash = initSlideSrc.lastIndexOf('/');
+      if (lastSlash !== -1) {
+        slideDir = initSlideSrc.substring(0, lastSlash + 1);
+      }
+    }
+
+    var stageDir = 'assets/hero/';
+    if (heroStageImg) {
+      var initStageSrc = heroStageImg.getAttribute('src') || '';
+      var lastStageSlash = initStageSrc.lastIndexOf('/');
+      if (lastStageSlash !== -1) {
+        stageDir = initStageSrc.substring(0, lastStageSlash + 1);
+      }
+    }
+
+    var heroSlides = [
+      { name: 'Gedong Gincu', thumb: 'hero-slide-gedong.webp', stage: 'hero-cutout-gedong.webp' },
+      { name: 'Golek Madu', thumb: 'hero-slide-golek.webp', stage: 'hero-cutout-golek.webp' },
+      { name: 'Harum Manis', thumb: 'hero-slide-harum.webp', stage: 'hero-cutout-harum.webp' },
+      { name: 'Kiojay', thumb: 'hero-slide-kiojay.webp', stage: 'hero-cutout-kiojay.webp' },
+      { name: 'Cengkir', thumb: 'hero-slide-cengkir.webp', stage: 'hero-cutout-cengkir.webp' }
+    ];
+
+    var currentSlideIdx = 0;
     var slideInterval = null;
+    var slideTransitionTimer = null;
+
+    function preloadHeroSlides() {
+      heroSlides.forEach(function (slide, idx) {
+        if (idx === 0) return;
+        var tImg = new Image();
+        tImg.src = slideDir + slide.thumb;
+        var sImg = new Image();
+        sImg.src = stageDir + slide.stage;
+      });
+    }
+
+    if (document.readyState === 'complete') {
+      preloadHeroSlides();
+    } else {
+      window.addEventListener('load', preloadHeroSlides);
+    }
 
     function setSlide(idx) {
       if (idx < 0) idx = heroSlides.length - 1;
       if (idx >= heroSlides.length) idx = 0;
       currentSlideIdx = idx;
 
+      var targetSlide = heroSlides[currentSlideIdx];
+      if (slideTransitionTimer) {
+        clearTimeout(slideTransitionTimer);
+      }
+
       if (heroSlideImg && heroSlideTitle) {
         heroSlideImg.style.opacity = '0';
         heroSlideTitle.style.opacity = '0';
+      }
+      if (heroStageImg) {
+        heroStageImg.style.opacity = '0';
+        heroStageImg.style.transform = 'scale(0.96)';
+      }
 
-        setTimeout(function () {
-          heroSlideImg.src = heroSlides[currentSlideIdx].img;
-          heroSlideImg.alt = heroSlides[currentSlideIdx].name;
-          heroSlideTitle.textContent = heroSlides[currentSlideIdx].name;
+      slideTransitionTimer = setTimeout(function () {
+        if (heroSlideImg && heroSlideTitle) {
+          heroSlideImg.src = slideDir + targetSlide.thumb;
+          heroSlideImg.alt = targetSlide.name;
+          heroSlideTitle.textContent = targetSlide.name;
           heroSlideImg.style.opacity = '1';
           heroSlideTitle.style.opacity = '1';
-        }, 150);
-      }
+        }
+        if (heroStageImg) {
+          heroStageImg.src = stageDir + targetSlide.stage;
+          heroStageImg.alt = 'Mangga ' + targetSlide.name + ' segar pilihan Manggoes';
+          heroStageImg.style.opacity = '1';
+          heroStageImg.style.transform = 'scale(1)';
+        }
+      }, 150);
 
       heroDashes.forEach(function (dash, i) {
         if (i === currentSlideIdx) {
@@ -190,12 +248,13 @@
       });
     });
 
-    if (heroSliderWrap) {
-      heroSliderWrap.addEventListener('mouseenter', stopAutoSlide);
-      heroSliderWrap.addEventListener('mouseleave', startAutoSlide);
-      heroSliderWrap.addEventListener('focusin', stopAutoSlide);
-      heroSliderWrap.addEventListener('focusout', startAutoSlide);
-    }
+    [heroSliderWrap, heroStageWrap].forEach(function (wrap) {
+      if (!wrap) return;
+      wrap.addEventListener('mouseenter', stopAutoSlide);
+      wrap.addEventListener('mouseleave', startAutoSlide);
+      wrap.addEventListener('focusin', stopAutoSlide);
+      wrap.addEventListener('focusout', startAutoSlide);
+    });
 
     startAutoSlide();
 
@@ -292,29 +351,26 @@
       });
     });
 
-    // 7. Desktop Subtle Mouse Parallax (Props)
+    // 7. Desktop Subtle Mouse Parallax (Hero Stage Wrapper Only — Preserves Leaf CSS Transforms)
     var heroEl = query('.mg-hero');
-    var parallaxProps = queryAll('.mg-prop, .mg-stage__product');
     var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (heroEl && !prefersReducedMotion && window.innerWidth >= 1024) {
+    if (heroEl && heroStageWrap && !prefersReducedMotion) {
       heroEl.addEventListener('mousemove', function (e) {
+        if (window.innerWidth < 1100) {
+          heroStageWrap.style.transform = '';
+          return;
+        }
         var rect = heroEl.getBoundingClientRect();
         var relX = (e.clientX - rect.left) / rect.width - 0.5;
         var relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-        parallaxProps.forEach(function (prop, idx) {
-          var factor = (idx % 3 + 1) * 3; // Max ~12px
-          var moveX = relX * factor;
-          var moveY = relY * factor;
-          prop.style.transform = 'translate(' + moveX + 'px, ' + moveY + 'px)';
-        });
+        var moveX = (relX * 14).toFixed(2);
+        var moveY = (relY * 14).toFixed(2);
+        heroStageWrap.style.transform = 'translate(' + moveX + 'px, ' + moveY + 'px)';
       });
 
       heroEl.addEventListener('mouseleave', function () {
-        parallaxProps.forEach(function (prop) {
-          prop.style.transform = '';
-        });
+        heroStageWrap.style.transform = '';
       });
     }
 

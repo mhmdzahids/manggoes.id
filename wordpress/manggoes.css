@@ -73,7 +73,7 @@
   --mg-dur-1: 200ms;
   --mg-dur-2: 400ms;
   --mg-dur-3: 700ms;
-  --mg-hero-tilt: 18deg;          /* reference is about 20deg, tune +-3 per asset */
+  --mg-hero-tilt: 0deg;           /* upright studio orientation for real catalog mango clusters */
 
   /* ==========================================================================
      COMPATIBILITY MAPPINGS (Preserves styling of existing sections 03-11)
@@ -1892,7 +1892,7 @@
   position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(360px, 470px) 256px;
+  grid-template-columns: minmax(280px, 1fr) minmax(380px, 520px) 256px;
   gap: 16px clamp(24px, 3vw, 40px);
   align-items: center;
   padding: 28px var(--mg-frame-pad) 44px;
@@ -1922,6 +1922,7 @@
   position: relative;
   z-index: 5;
   max-width: 100%;
+  padding-bottom: 48px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1938,6 +1939,7 @@
   .mg-hero__copy {
     max-width: 100%;
     width: 100%;
+    padding-bottom: 0;
     margin-bottom: 4px;
   }
 }
@@ -1991,19 +1993,20 @@
   }
 }
 
-/* Product Stage (Center Editorial Showcase) */
+/* Product Stage (Center Catalog Cut-Out Carousel) */
 .mg-stage {
   position: relative;
   left: auto;
   top: auto;
   transform: none;
   width: 100%;
-  max-width: 470px;
+  max-width: 500px;
   justify-self: center;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 280ms var(--mg-ease-out);
 }
 
 @media (max-width: 1099px) and (min-width: 768px) {
@@ -2020,43 +2023,28 @@
     top: auto;
     transform: none;
     width: 100%;
-    max-width: 100%;
-    margin: 0;
-  }
-}
-
-.mg-hero-showcase {
-  width: 100%;
-  border-radius: 26px;
-  overflow: hidden;
-  background-color: #F17142;
-  box-shadow: 0 28px 60px -22px rgba(160, 65, 20, 0.26), 0 8px 24px rgba(20, 34, 22, 0.08);
-}
-
-.mg-hero-showcase__img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 12 / 11;
-  object-fit: cover;
-  display: block;
-}
-
-@media (max-width: 767px) {
-  .mg-hero-showcase {
-    border-radius: 20px;
+    max-width: 340px;
+    margin: 4px auto 8px;
   }
 }
 
 .mg-stage__shadow {
   position: absolute;
-  width: 75%;
-  height: 35%;
-  bottom: 0;
-  left: 18%;
-  background: radial-gradient(closest-side, rgba(110, 85, 20, 0.28), transparent);
-  filter: blur(20px);
+  width: 72%;
+  height: 26%;
+  bottom: 4%;
+  left: 14%;
+  background: radial-gradient(closest-side, rgba(110, 85, 20, 0.24), transparent);
+  filter: blur(22px);
   z-index: 1;
   pointer-events: none;
+}
+
+.mg-stage__float {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  animation: mg-product-float 6s ease-in-out infinite;
 }
 
 .mg-stage__product {
@@ -2064,16 +2052,12 @@
   z-index: 2;
   width: 100%;
   height: auto;
-  transform: rotate(var(--mg-hero-tilt));
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
   filter: drop-shadow(var(--mg-sh-product));
   transform-origin: center center;
-  animation: mg-product-float 6s ease-in-out infinite;
-}
-
-@media (max-width: 767px) {
-  .mg-stage__product {
-    transform: rotate(12deg);
-  }
+  transition: opacity 240ms var(--mg-ease-out), transform 240ms var(--mg-ease-out);
 }
 
 /* Hero Seal Badge Positioning */
@@ -2322,9 +2306,9 @@
   width: 100%;
   height: 100%;
   border-radius: var(--mg-r-thumb);
-  object-fit: cover;
+  object-fit: contain;
   display: block;
-  transition: opacity 300ms var(--mg-ease-out);
+  transition: opacity 240ms var(--mg-ease-out);
 }
 
 .mg-hero-slider__next {
@@ -2409,10 +2393,10 @@
 /* Animations & Keyframes */
 @keyframes mg-product-float {
   0%, 100% {
-    transform: rotate(var(--mg-hero-tilt)) translateY(0px);
+    transform: translateY(0px);
   }
   50% {
-    transform: rotate(var(--mg-hero-tilt)) translateY(-10px);
+    transform: translateY(-10px);
   }
 }
 
@@ -2444,6 +2428,12 @@
 
 /* Responsive Rules for Branches */
 @media (max-width: 1099px) {
+  .mg-prop--mango-half,
+  .mg-prop--leaf-5,
+  .mg-prop--cube-1,
+  .mg-prop--cube-2 {
+    display: none;
+  }
   .mg-branch--a {
     width: 77px;
     margin-left: -38px;
@@ -2465,12 +2455,6 @@
 @media (max-width: 767px) {
   .mg-branch--a {
     display: none !important;
-  }
-  .mg-prop--mango-half,
-  .mg-prop--leaf-5,
-  .mg-prop--cube-1,
-  .mg-prop--cube-2 {
-    display: none;
   }
   .mg-prop--leaf-2 {
     left: 8%;
@@ -2496,6 +2480,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mg-stage__float,
   .mg-stage__product,
   .mg-prop,
   .mg-branch__sway {
