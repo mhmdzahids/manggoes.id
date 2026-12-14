@@ -269,20 +269,21 @@
 /* Circular Sage Action Button (Hero Carousel Next) */
 .mg .mg-btn-sage,
 .mg button.mg-btn-sage {
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  min-height: 34px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
   padding: 0;
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
+  border: none;
   background-color: var(--mg-green-700);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(31, 61, 36, 0.24);
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(31, 61, 36, 0.22);
   transition: background-color var(--mg-dur-1) var(--mg-ease-out),
               transform var(--mg-dur-1) var(--mg-ease-out),
               box-shadow var(--mg-dur-1) var(--mg-ease-out);
@@ -297,14 +298,14 @@
 .mg .mg-btn-sage:hover,
 .mg button.mg-btn-sage:hover {
   background-color: var(--mg-green-800);
-  transform: translateY(-50%) scale(1.06);
-  box-shadow: 0 8px 20px rgba(31, 61, 36, 0.32);
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px rgba(31, 61, 36, 0.30);
 }
 
 .mg .mg-btn-sage:active,
 .mg button.mg-btn-sage:active {
   background-color: var(--mg-green-900);
-  transform: translateY(-50%) scale(0.96);
+  transform: scale(0.95);
 }
 
 .mg .mg-btn-sage:focus-visible,

@@ -128,7 +128,7 @@
     var heroSlideTitle = document.getElementById('mg-hero-slide-title');
     var heroNextBtn = document.getElementById('mg-hero-slide-next');
     var heroDashes = queryAll('.mg-pager__dash');
-    var heroSliderWrap = query('.mg-hero__side-card');
+    var heroSliderWrap = query('.mg-hero-bar') || query('.mg-hero__side-card');
     var heroStageWrap = query('.mg-stage');
 
     var slideDir = 'assets/images/';
