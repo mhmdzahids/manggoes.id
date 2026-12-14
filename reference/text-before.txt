@@ -3,8 +3,8 @@ BS
  DP 
  AN 
  100+ pelanggan sudah mempercayakan mangganya ke Manggoes.
- Kenapa Kami 
- Hanya yang terbaik yang sampai ke tanganmu.
+ Kenapa Kami? 
+ Karena hanya yang terbaik yang sampai ke tanganmu.
  Kami percaya rasa yang utuh butuh waktu. Dari proses petik hingga pengemasan, semua dijaga dengan standar kurasi tanpa kompromi.
  01 
  Dipetik Tangan 
@@ -18,7 +18,6 @@ BS
  04 
  Makin Banyak, Makin Hemat 
  Mulai pembelian 6 kg, harga per kilonya turun. Selisihnya langsung terasa.
- SPECIAL OFFER 
  Harga spesial, stok terbatas.
  Stok dan harga bisa berubah sewaktu-waktu. Makin cepat pesan, makin pasti kebagian!
  Gedong Gincu 
@@ -132,7 +131,7 @@ BS
  Navigasi Halaman 
  Beranda 
  Kenapa Manggoes 
- Harga: Special Offer 
+ Varietas & Harga 
  Cerita Kami 
  Garansi Kualitas 100% 
  Testimoni Pelanggan 
