@@ -123,9 +123,8 @@
       });
     });
 
-    // 3. Hero Catalog Carousel (Synced Center Cut-Out Stage + Side-Card + 5 Dash Pagination)
+    // 3. Hero Side-Card 5-Variety Catalog Slider & Dash Pagination
     var heroSlideImg = document.getElementById('mg-hero-slide-img');
-    var heroStageImg = document.getElementById('mg-hero-stage-img');
     var heroSlideTitle = document.getElementById('mg-hero-slide-title');
     var heroNextBtn = document.getElementById('mg-hero-slide-next');
     var heroDashes = queryAll('.mg-pager__dash');
@@ -141,21 +140,12 @@
       }
     }
 
-    var stageDir = 'assets/hero/';
-    if (heroStageImg) {
-      var initStageSrc = heroStageImg.getAttribute('src') || '';
-      var lastStageSlash = initStageSrc.lastIndexOf('/');
-      if (lastStageSlash !== -1) {
-        stageDir = initStageSrc.substring(0, lastStageSlash + 1);
-      }
-    }
-
     var heroSlides = [
-      { name: 'Gedong Gincu', thumb: 'hero-slide-gedong.webp', stage: 'hero-cutout-gedong.webp' },
-      { name: 'Golek Madu', thumb: 'hero-slide-golek.webp', stage: 'hero-cutout-golek.webp' },
-      { name: 'Harum Manis', thumb: 'hero-slide-harum.webp', stage: 'hero-cutout-harum.webp' },
-      { name: 'Kiojay', thumb: 'hero-slide-kiojay.webp', stage: 'hero-cutout-kiojay.webp' },
-      { name: 'Cengkir', thumb: 'hero-slide-cengkir.webp', stage: 'hero-cutout-cengkir.webp' }
+      { name: 'Gedong Gincu', thumb: 'hero-slide-gedong.webp' },
+      { name: 'Golek Madu', thumb: 'hero-slide-golek.webp' },
+      { name: 'Harum Manis', thumb: 'hero-slide-harum.webp' },
+      { name: 'Kiojay', thumb: 'hero-slide-kiojay.webp' },
+      { name: 'Cengkir', thumb: 'hero-slide-cengkir.webp' }
     ];
 
     var currentSlideIdx = 0;
@@ -167,8 +157,6 @@
         if (idx === 0) return;
         var tImg = new Image();
         tImg.src = slideDir + slide.thumb;
-        var sImg = new Image();
-        sImg.src = stageDir + slide.stage;
       });
     }
 
@@ -191,27 +179,15 @@
       if (heroSlideImg && heroSlideTitle) {
         heroSlideImg.style.opacity = '0';
         heroSlideTitle.style.opacity = '0';
-      }
-      if (heroStageImg) {
-        heroStageImg.style.opacity = '0';
-        heroStageImg.style.transform = 'scale(0.96)';
-      }
 
-      slideTransitionTimer = setTimeout(function () {
-        if (heroSlideImg && heroSlideTitle) {
+        slideTransitionTimer = setTimeout(function () {
           heroSlideImg.src = slideDir + targetSlide.thumb;
           heroSlideImg.alt = targetSlide.name;
           heroSlideTitle.textContent = targetSlide.name;
           heroSlideImg.style.opacity = '1';
           heroSlideTitle.style.opacity = '1';
-        }
-        if (heroStageImg) {
-          heroStageImg.src = stageDir + targetSlide.stage;
-          heroStageImg.alt = 'Mangga ' + targetSlide.name + ' segar pilihan Manggoes';
-          heroStageImg.style.opacity = '1';
-          heroStageImg.style.transform = 'scale(1)';
-        }
-      }, 150);
+        }, 150);
+      }
 
       heroDashes.forEach(function (dash, i) {
         if (i === currentSlideIdx) {
@@ -226,7 +202,7 @@
       if (slideInterval) clearInterval(slideInterval);
       slideInterval = setInterval(function () {
         setSlide(currentSlideIdx + 1);
-      }, 5000);
+      }, 4500);
     }
 
     function stopAutoSlide() {
@@ -248,13 +224,12 @@
       });
     });
 
-    [heroSliderWrap, heroStageWrap].forEach(function (wrap) {
-      if (!wrap) return;
-      wrap.addEventListener('mouseenter', stopAutoSlide);
-      wrap.addEventListener('mouseleave', startAutoSlide);
-      wrap.addEventListener('focusin', stopAutoSlide);
-      wrap.addEventListener('focusout', startAutoSlide);
-    });
+    if (heroSliderWrap) {
+      heroSliderWrap.addEventListener('mouseenter', stopAutoSlide);
+      heroSliderWrap.addEventListener('mouseleave', startAutoSlide);
+      heroSliderWrap.addEventListener('focusin', stopAutoSlide);
+      heroSliderWrap.addEventListener('focusout', startAutoSlide);
+    }
 
     startAutoSlide();
 

@@ -697,6 +697,53 @@
   --_bd: #FFFFFF;
 }
 
+/* Circular Sage Action Button (Hero Carousel Next) */
+.mg .mg-btn-sage,
+.mg button.mg-btn-sage {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background-color: var(--mg-green-700);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(31, 61, 36, 0.24);
+  transition: background-color var(--mg-dur-1) var(--mg-ease-out),
+              transform var(--mg-dur-1) var(--mg-ease-out),
+              box-shadow var(--mg-dur-1) var(--mg-ease-out);
+}
+
+.mg .mg-btn-sage svg,
+.mg button.mg-btn-sage svg {
+  stroke: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.mg .mg-btn-sage:hover,
+.mg button.mg-btn-sage:hover {
+  background-color: var(--mg-green-800);
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 8px 20px rgba(31, 61, 36, 0.32);
+}
+
+.mg .mg-btn-sage:active,
+.mg button.mg-btn-sage:active {
+  background-color: var(--mg-green-900);
+  transform: translateY(-50%) scale(0.96);
+}
+
+.mg .mg-btn-sage:focus-visible,
+.mg button.mg-btn-sage:focus-visible {
+  outline: 2px solid var(--mg-green-700);
+  outline-offset: 2px;
+}
+
 /* Circular Icon Button (44px min tap target) */
 .mg-btn--icon {
   width: 44px;
@@ -1678,7 +1725,7 @@
 }
 
 .mg-nav__logo {
-  height: 40px;
+  height: 48px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -1892,10 +1939,10 @@
   position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(380px, 520px) 256px;
-  gap: 16px clamp(24px, 3vw, 40px);
+  grid-template-columns: minmax(280px, 1fr) minmax(400px, 550px) 260px;
+  gap: 16px clamp(20px, 2.8vw, 36px);
   align-items: center;
-  padding: 28px var(--mg-frame-pad) 44px;
+  padding: 20px var(--mg-frame-pad) 36px;
   width: 100%;
 }
 
@@ -1922,7 +1969,6 @@
   position: relative;
   z-index: 5;
   max-width: 100%;
-  padding-bottom: 48px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1993,14 +2039,14 @@
   }
 }
 
-/* Product Stage (Center Catalog Cut-Out Carousel) */
+/* Product Stage (Center Editorial Hero Centerpiece) */
 .mg-stage {
   position: relative;
   left: auto;
   top: auto;
   transform: none;
   width: 100%;
-  max-width: 500px;
+  max-width: 540px;
   justify-self: center;
   z-index: 3;
   display: flex;
@@ -2030,11 +2076,11 @@
 
 .mg-stage__shadow {
   position: absolute;
-  width: 72%;
-  height: 26%;
-  bottom: 4%;
-  left: 14%;
-  background: radial-gradient(closest-side, rgba(110, 85, 20, 0.24), transparent);
+  width: 62%;
+  height: 18%;
+  bottom: 7%;
+  left: 19%;
+  background: radial-gradient(closest-side, rgba(110, 82, 24, 0.16), transparent);
   filter: blur(22px);
   z-index: 1;
   pointer-events: none;
@@ -2137,11 +2183,12 @@
    drop-shadow(0 8px 10px rgba(40,50,30,.14)).
    Layer: below product and seal (z-index: 2). */
 .mg-branch--a {
-  left: 70%;
-  top: 21%;
-  width: 96px;
-  margin-left: -48px;
-  margin-top: -52px;
+  left: 69%;
+  top: 17%;
+  width: 92px;
+  margin-left: -46px;
+  margin-top: -50px;
+  opacity: 0.92;
 }
 
 .mg-branch--a .mg-branch__sway {
@@ -2161,11 +2208,12 @@
    drop-shadow(0 12px 14px rgba(40,50,30,.18)).
    Layer: below product and seal (z-index: 2). */
 .mg-branch--b {
-  left: 71%;
-  top: 75%;
-  width: 150px;
-  margin-left: -75px;
-  margin-top: -82px;
+  left: 70%;
+  top: 79%;
+  width: 144px;
+  margin-left: -72px;
+  margin-top: -78px;
+  opacity: 0.92;
 }
 
 .mg-branch--b .mg-branch__sway {
@@ -2290,7 +2338,7 @@
   aspect-ratio: 1 / 1;
   border-radius: var(--mg-r-thumb);
   overflow: visible;
-  background-color: #EBEDEB;
+  background-color: #F2F4F2;
 }
 
 @media (max-width: 1099px) and (min-width: 768px) {
@@ -2313,7 +2361,7 @@
 
 .mg-hero-slider__next {
   position: absolute;
-  right: -10px;
+  right: -14px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 5;
@@ -2428,54 +2476,8 @@
 
 /* Responsive Rules for Branches */
 @media (max-width: 1099px) {
-  .mg-prop--mango-half,
-  .mg-prop--leaf-5,
-  .mg-prop--cube-1,
-  .mg-prop--cube-2 {
+  .mg-props {
     display: none;
-  }
-  .mg-branch--a {
-    width: 77px;
-    margin-left: -38px;
-    margin-top: -42px;
-  }
-  .mg-branch--a .mg-branch__img {
-    width: 77px;
-  }
-  .mg-branch--b {
-    width: 120px;
-    margin-left: -60px;
-    margin-top: -66px;
-  }
-  .mg-branch--b .mg-branch__img {
-    width: 120px;
-  }
-}
-
-@media (max-width: 767px) {
-  .mg-branch--a {
-    display: none !important;
-  }
-  .mg-prop--leaf-2 {
-    left: 8%;
-    top: 40%;
-    width: 72px;
-    opacity: 0.55;
-  }
-  .mg-prop--leaf-3 {
-    left: 16%;
-    top: 52%;
-    width: 60px;
-  }
-  .mg-branch--b {
-    left: 86%;
-    top: 50%;
-    width: 90px;
-    margin-left: -45px;
-    margin-top: -49px;
-  }
-  .mg-branch--b .mg-branch__img {
-    width: 90px;
   }
 }
 
@@ -2727,6 +2729,7 @@
   letter-spacing: -0.03em;
   color: var(--mg-ink);
   margin-bottom: 14px;
+  text-wrap: balance;
 }
 
 .mg-frame--dark .mg-section-header__title {
@@ -3039,7 +3042,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--mg-r-thumb);
-  background: #EBEDEB;
+  background: #F2F4F2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3160,7 +3163,7 @@
 }
 
 .mg-pricing-grid > .mg-price-card:last-child .mg-price-card__image-wrap {
-  background: #EBEDEB;
+  background: #F2F4F2;
 }
 
 .mg-pricing-grid > .mg-price-card:last-child .mg-price-card__title {
@@ -3298,8 +3301,10 @@
 .mg-story__visual {
   position: relative;
   border-radius: var(--mg-r-card);
-  box-shadow: var(--mg-sh-card);
-  overflow: visible;
+  box-shadow: 0 24px 56px -22px rgba(20, 36, 22, 0.18), 0 4px 12px rgba(20, 36, 22, 0.06);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #ECEFED;
 }
 
 @media (min-width: 1024px) {
@@ -3572,7 +3577,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
   position: relative;
   z-index: 2;
 }
@@ -3580,10 +3585,6 @@
 @media (min-width: 768px) {
   .mg-reviews-grid {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .mg-reviews-grid > .mg-review-card:nth-child(2) {
-    transform: translateY(32px);
   }
 }
 
@@ -3597,7 +3598,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 280px;
+  height: 100%;
+  min-height: 270px;
   position: relative;
   box-shadow: var(--mg-sh-card);
   transition: transform var(--mg-dur-1) var(--mg-ease-out),
@@ -3607,13 +3609,6 @@
 .mg-review-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 24px 60px -20px rgba(40, 50, 30, 0.24);
-}
-
-@media (min-width: 768px) {
-  .mg-reviews-grid > .mg-review-card:nth-child(2):hover {
-    transform: translateY(28px);
-    box-shadow: 0 24px 60px -20px rgba(40, 50, 30, 0.24);
-  }
 }
 
 .mg-review-card__quote-icon {
@@ -3886,15 +3881,17 @@
 .mg-accordion__content {
   max-height: 0;
   overflow: hidden;
+  padding: 0;
   transition: max-height var(--mg-dur-2) var(--mg-ease-out);
 }
 
 .mg-accordion__item.is-open .mg-accordion__content {
   max-height: 400px;
+  padding-bottom: 0;
 }
 
 .mg-accordion__body {
-  padding: 0 24px 20px 24px;
+  padding: 0 24px 22px 24px;
   font-family: var(--mg-font-body);
   font-size: var(--mg-fs-small);
   color: var(--mg-muted);
@@ -3933,6 +3930,7 @@
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin-bottom: 14px;
+  text-wrap: balance;
 }
 
 .mg-closing-banner__desc {
@@ -3985,15 +3983,15 @@
 
 @media (min-width: 768px) {
   .mg-footer-grid {
-    grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.45fr 0.9fr 1.25fr;
+    gap: 48px;
   }
 }
 
 .mg-footer__brand-logo img {
-  height: 40px;
+  height: 54px;
   width: auto;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .mg-footer__tagline {
@@ -4106,7 +4104,7 @@
   }
 
   .mg-nav__logo {
-    height: 34px;
+    height: 40px;
   }
 
   .mg-nav__actions {
