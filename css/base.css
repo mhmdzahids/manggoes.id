@@ -3,6 +3,14 @@
    Neutralizes WordPress Astra & Elementor global style leakage
    ========================================================================== */
 
+/* Eliminate outer browser white strip around .mg canvas */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ECEFE9;
+}
+
 /* Scoped Reset - Applied ONLY inside .mg container */
 .mg,
 .mg *,

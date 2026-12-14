@@ -106,37 +106,47 @@
               </div>
             </div>
 
-            <!-- Right Visual Column: Luminous Studio Showcase + Integrated Varietas Bar -->
+            <!-- Right Visual Column: 4-Photo Swipeable Editorial Slider -->
             <div class="mg-hero__visual">
-              <div class="mg-hero-stage-card">
-                <div class="mg-stage">
-                  <div class="mg-stage__shadow" aria-hidden="true"></div>
-                  <div class="mg-stage__float">
-                    <img src="https://manggoes.id/wp-content/uploads/mg/hero-centerpiece.webp" alt="Mangga Gedong Gincu dan Harum Manis segar pilihan Manggoes dari Indramayu" class="mg-stage__product" id="mg-hero-stage-img" width="1200" height="1200" fetchpriority="high">
-                  </div>
-                </div>
-
-                <aside class="mg-hero-bar" aria-label="Varietas Pilihan">
-                  <a href="#harga" class="mg-hero-bar__thumb-wrap" aria-label="Lihat katalog varietas mangga">
-                    <img src="https://manggoes.id/wp-content/uploads/mg/hero-slide-gedong.webp" alt="Gedong Gincu" class="mg-hero-slider__thumb" id="mg-hero-slide-img" width="120" height="120">
-                  </a>
-                  <div class="mg-hero-bar__meta">
-                    <span class="mg-hero-bar__eyebrow">Varietas Pilihan</span>
-                    <a href="#harga" class="mg-hero-slider__title" id="mg-hero-slide-title">Gedong Gincu</a>
-                    <div class="mg-pager" role="tablist" aria-label="Navigasi Slider Hero">
-                      <button type="button" class="mg-pager__dash is-active" data-slide="0" aria-label="Slide 1"></button>
-                      <button type="button" class="mg-pager__dash" data-slide="1" aria-label="Slide 2"></button>
-                      <button type="button" class="mg-pager__dash" data-slide="2" aria-label="Slide 3"></button>
-                      <button type="button" class="mg-pager__dash" data-slide="3" aria-label="Slide 4"></button>
-                      <button type="button" class="mg-pager__dash" data-slide="4" aria-label="Slide 5"></button>
+              <div class="mg-hero-carousel" id="mg-hero-carousel" aria-roledescription="carousel" aria-label="Galeri Foto Mangga Manggoes">
+                <div class="mg-hero-carousel__viewport" id="mg-hero-carousel-viewport">
+                  <div class="mg-hero-carousel__track" id="mg-hero-carousel-track">
+                    <div class="mg-hero-carousel__slide">
+                      <img src="https://manggoes.id/wp-content/uploads/mg/hero-slide-1.webp" alt="Peti kayu mangga segar pilihan Manggoes dari Indramayu" class="mg-hero-carousel__img" width="1000" height="1000" fetchpriority="high" draggable="false">
+                    </div>
+                    <div class="mg-hero-carousel__slide">
+                      <img src="https://manggoes.id/wp-content/uploads/mg/hero-slide-2.webp" alt="Aneka varietas mangga Indramayu dalam peti panen kayu" class="mg-hero-carousel__img" width="1000" height="1000" loading="eager" draggable="false">
+                    </div>
+                    <div class="mg-hero-carousel__slide">
+                      <img src="https://manggoes.id/wp-content/uploads/mg/hero-slide-3.webp" alt="Potongan mangga matang manis segar dari kebun Indramayu" class="mg-hero-carousel__img" width="1000" height="1000" loading="eager" draggable="false">
+                    </div>
+                    <div class="mg-hero-carousel__slide">
+                      <img src="https://manggoes.id/wp-content/uploads/mg/hero-slide-4.webp" alt="Sajian mangga Gedong Gincu dan Harum Manis segar Manggoes" class="mg-hero-carousel__img" width="1000" height="1000" loading="eager" draggable="false">
                     </div>
                   </div>
-                  <button type="button" class="mg-btn-sage mg-hero-bar__next" id="mg-hero-slide-next" aria-label="Varietas selanjutnya">
+
+                  <!-- Prev / Next Controls -->
+                  <button type="button" class="mg-hero-carousel__arrow mg-hero-carousel__arrow--prev" id="mg-hero-slide-prev" aria-label="Foto sebelumnya">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="mg-hero-carousel__arrow mg-hero-carousel__arrow--next" id="mg-hero-slide-next" aria-label="Foto selanjutnya">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                   </button>
-                </aside>
+
+                  <!-- Floating 4-Dash Pager -->
+                  <div class="mg-hero-carousel__pager">
+                    <div class="mg-pager" role="tablist" aria-label="Navigasi Foto Hero">
+                      <button type="button" class="mg-pager__dash is-active" data-slide="0" aria-label="Foto 1"></button>
+                      <button type="button" class="mg-pager__dash" data-slide="1" aria-label="Foto 2"></button>
+                      <button type="button" class="mg-pager__dash" data-slide="2" aria-label="Foto 3"></button>
+                      <button type="button" class="mg-pager__dash" data-slide="3" aria-label="Foto 4"></button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 

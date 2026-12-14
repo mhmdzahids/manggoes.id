@@ -8,12 +8,13 @@
   /* ==========================================================================
      PRIMARY DESIGN TOKENS (FreshSeal Specification)
      ========================================================================== */
-  --mg-canvas: #F3F5F3;
-  --mg-surface: #F9FAF9;
+  --mg-canvas: #ECEFE9;
+  --mg-surface: #F6F8F4;
+  --mg-surface-alt: #F2F5F0;
   --mg-surface-raised: #FFFFFF;
-  --mg-hero-bg: radial-gradient(60% 65% at 54% 50%, #FFFFFF 0%, #FFFFFF 62%, #F6F8F6 100%);
+  --mg-hero-bg: radial-gradient(72% 72% at 54% 48%, #F9FBF8 0%, #F4F7F2 62%, #EDF1EB 100%);
   --mg-glass: #FFFFFF;
-  --mg-glass-border: rgba(20, 34, 22, 0.07);
+  --mg-glass-border: rgba(20, 34, 22, 0.08);
   --mg-chip: #EEF2EE;
   --mg-line: #DFE5DF;
   --mg-dash-off: #CBD4CB;

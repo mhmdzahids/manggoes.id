@@ -123,71 +123,23 @@
       });
     });
 
-    // 3. Hero Side-Card 5-Variety Catalog Slider & Dash Pagination
-    var heroSlideImg = document.getElementById('mg-hero-slide-img');
-    var heroSlideTitle = document.getElementById('mg-hero-slide-title');
-    var heroNextBtn = document.getElementById('mg-hero-slide-next');
+    // 3. Hero 4-Photo Interactive Swipe/Drag Carousel & Dash Pagination
+    var carousel = document.getElementById('mg-hero-carousel');
+    var viewport = document.getElementById('mg-hero-carousel-viewport');
+    var track = document.getElementById('mg-hero-carousel-track');
+    var prevBtn = document.getElementById('mg-hero-slide-prev');
+    var nextBtn = document.getElementById('mg-hero-slide-next');
     var heroDashes = queryAll('.mg-pager__dash');
-    var heroSliderWrap = query('.mg-hero-bar') || query('.mg-hero__side-card');
-    var heroStageWrap = query('.mg-stage');
-
-    var slideDir = 'assets/images/';
-    if (heroSlideImg) {
-      var initSlideSrc = heroSlideImg.getAttribute('src') || '';
-      var lastSlash = initSlideSrc.lastIndexOf('/');
-      if (lastSlash !== -1) {
-        slideDir = initSlideSrc.substring(0, lastSlash + 1);
-      }
-    }
-
-    var heroSlides = [
-      { name: 'Gedong Gincu', thumb: 'hero-slide-gedong.webp' },
-      { name: 'Golek Madu', thumb: 'hero-slide-golek.webp' },
-      { name: 'Harum Manis', thumb: 'hero-slide-harum.webp' },
-      { name: 'Kiojay', thumb: 'hero-slide-kiojay.webp' },
-      { name: 'Cengkir', thumb: 'hero-slide-cengkir.webp' }
-    ];
-
+    var totalSlides = track ? track.children.length : 0;
     var currentSlideIdx = 0;
     var slideInterval = null;
-    var slideTransitionTimer = null;
 
-    function preloadHeroSlides() {
-      heroSlides.forEach(function (slide, idx) {
-        if (idx === 0) return;
-        var tImg = new Image();
-        tImg.src = slideDir + slide.thumb;
-      });
-    }
-
-    if (document.readyState === 'complete') {
-      preloadHeroSlides();
-    } else {
-      window.addEventListener('load', preloadHeroSlides);
-    }
-
-    function setSlide(idx) {
-      if (idx < 0) idx = heroSlides.length - 1;
-      if (idx >= heroSlides.length) idx = 0;
+    function goToSlide(idx) {
+      if (!track || totalSlides < 1) return;
+      if (idx < 0) idx = totalSlides - 1;
+      if (idx >= totalSlides) idx = 0;
       currentSlideIdx = idx;
-
-      var targetSlide = heroSlides[currentSlideIdx];
-      if (slideTransitionTimer) {
-        clearTimeout(slideTransitionTimer);
-      }
-
-      if (heroSlideImg && heroSlideTitle) {
-        heroSlideImg.style.opacity = '0';
-        heroSlideTitle.style.opacity = '0';
-
-        slideTransitionTimer = setTimeout(function () {
-          heroSlideImg.src = slideDir + targetSlide.thumb;
-          heroSlideImg.alt = targetSlide.name;
-          heroSlideTitle.textContent = targetSlide.name;
-          heroSlideImg.style.opacity = '1';
-          heroSlideTitle.style.opacity = '1';
-        }, 150);
-      }
+      track.style.transform = 'translate3d(' + (-currentSlideIdx * 100) + '%, 0, 0)';
 
       heroDashes.forEach(function (dash, i) {
         if (i === currentSlideIdx) {
@@ -200,9 +152,10 @@
 
     function startAutoSlide() {
       if (slideInterval) clearInterval(slideInterval);
+      if (totalSlides < 2) return;
       slideInterval = setInterval(function () {
-        setSlide(currentSlideIdx + 1);
-      }, 4500);
+        goToSlide(currentSlideIdx + 1);
+      }, 4800);
     }
 
     function stopAutoSlide() {
@@ -212,23 +165,96 @@
       }
     }
 
-    if (heroNextBtn) {
-      heroNextBtn.addEventListener('click', function () {
-        setSlide(currentSlideIdx + 1);
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        goToSlide(currentSlideIdx - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        goToSlide(currentSlideIdx + 1);
       });
     }
 
     heroDashes.forEach(function (dash, i) {
       dash.addEventListener('click', function () {
-        setSlide(i);
+        goToSlide(i);
       });
     });
 
-    if (heroSliderWrap) {
-      heroSliderWrap.addEventListener('mouseenter', stopAutoSlide);
-      heroSliderWrap.addEventListener('mouseleave', startAutoSlide);
-      heroSliderWrap.addEventListener('focusin', stopAutoSlide);
-      heroSliderWrap.addEventListener('focusout', startAutoSlide);
+    if (carousel) {
+      carousel.addEventListener('mouseenter', stopAutoSlide);
+      carousel.addEventListener('mouseleave', startAutoSlide);
+      carousel.addEventListener('focusin', stopAutoSlide);
+      carousel.addEventListener('focusout', startAutoSlide);
+    }
+
+    // Touch Swipe & Desktop Pointer Drag Support
+    if (viewport && track && totalSlides > 1) {
+      var isDragging = false;
+      var startX = 0;
+      var deltaX = 0;
+      var activePointerId = null;
+
+      function onDragStart(clientX) {
+        isDragging = true;
+        startX = clientX;
+        deltaX = 0;
+        viewport.classList.add('is-dragging');
+        stopAutoSlide();
+      }
+
+      function onDragMove(clientX) {
+        if (!isDragging) return;
+        deltaX = clientX - startX;
+        var width = viewport.offsetWidth || 1;
+        var percentOffset = (deltaX / width) * 100;
+        track.style.transform = 'translate3d(' + (-currentSlideIdx * 100 + percentOffset) + '%, 0, 0)';
+      }
+
+      function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+        var threshold = Math.min(60, (viewport.offsetWidth || 300) * 0.16);
+        if (deltaX <= -threshold) {
+          goToSlide(currentSlideIdx + 1);
+        } else if (deltaX >= threshold) {
+          goToSlide(currentSlideIdx - 1);
+        } else {
+          goToSlide(currentSlideIdx);
+        }
+        startAutoSlide();
+      }
+
+      viewport.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        activePointerId = e.pointerId;
+        if (viewport.setPointerCapture) {
+          try { viewport.setPointerCapture(activePointerId); } catch (err) {}
+        }
+        onDragStart(e.clientX);
+      });
+
+      viewport.addEventListener('pointermove', function (e) {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        onDragMove(e.clientX);
+      });
+
+      viewport.addEventListener('pointerup', function (e) {
+        if (!isDragging) return;
+        if (viewport.releasePointerCapture && activePointerId !== null) {
+          try { viewport.releasePointerCapture(activePointerId); } catch (err) {}
+        }
+        activePointerId = null;
+        onDragEnd();
+      });
+
+      viewport.addEventListener('pointercancel', function () {
+        activePointerId = null;
+        onDragEnd();
+      });
     }
 
     startAutoSlide();
@@ -326,30 +352,7 @@
       });
     });
 
-    // 7. Desktop Subtle Mouse Parallax (Hero Stage Wrapper Only — Preserves Leaf CSS Transforms)
-    var heroEl = query('.mg-hero');
-    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (heroEl && heroStageWrap && !prefersReducedMotion) {
-      heroEl.addEventListener('mousemove', function (e) {
-        if (window.innerWidth < 1100) {
-          heroStageWrap.style.transform = '';
-          return;
-        }
-        var rect = heroEl.getBoundingClientRect();
-        var relX = (e.clientX - rect.left) / rect.width - 0.5;
-        var relY = (e.clientY - rect.top) / rect.height - 0.5;
-        var moveX = (relX * 14).toFixed(2);
-        var moveY = (relY * 14).toFixed(2);
-        heroStageWrap.style.transform = 'translate(' + moveX + 'px, ' + moveY + 'px)';
-      });
-
-      heroEl.addEventListener('mouseleave', function () {
-        heroStageWrap.style.transform = '';
-      });
-    }
-
-    // 8. Global Escape Key Listener for Overlays
+    // 7. Global Escape Key Listener for Overlays
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' || e.key === 'Esc') {
         if (drawer && drawer.classList.contains('is-open')) {
