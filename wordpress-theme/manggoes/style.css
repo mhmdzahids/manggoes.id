@@ -1,0 +1,17 @@
+/*
+Theme Name: Manggoes
+Theme URI: https://manggoes.id
+Author: Manggoes
+Author URI: https://manggoes.id
+Description: Custom Classic WordPress Theme untuk Manggoes — mangga premium segar langsung dari kebun petani Indramayu. Ringan, tanpa page-builder bloat, 100% pixel-identical, dilengkapi WordPress Customizer untuk link WhatsApp, media sosial, alamat kebun, dan teks hero.
+Version: 1.2.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: manggoes
+Tags: custom-logo, custom-menu, featured-images, one-column, food-and-drink
+*/
+
+/* Styles are enqueued cleanly via functions.php from assets/css/manggoes.css */
